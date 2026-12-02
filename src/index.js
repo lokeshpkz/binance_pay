@@ -49,13 +49,21 @@ const MainLayout = () => (
   </div>
 );
 
+const AuthLayout = () => (
+  <AuthProvider>
+    <Outlet />
+  </AuthProvider>
+);
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
-      <AuthProvider>
-        <Toaster />
-        <Routes>
+      <Toaster />
+      <Routes>
+        <Route path="/checkout" element={<Checkout />} />
+
+        <Route element={<AuthLayout />}>
           <Route element={<MainLayout />}>
             <Route path="/" element={<App />} />
             <Route path="/blog/:slug" element={<BlogArticle />} />
@@ -76,9 +84,8 @@ root.render(
               <Dashboard />
             </ProtectedRoute>
           } />
-          <Route path="/checkout" element={<Checkout />} />
-        </Routes>
-      </AuthProvider>
+        </Route>
+      </Routes>
     </BrowserRouter>
   </QueryClientProvider>
 );
