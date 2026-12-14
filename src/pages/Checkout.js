@@ -94,14 +94,14 @@ export default function Checkout() {
   };
 
   return (
-    <div className="h-[100dvh] bg-ink/40 xs:backdrop-blur-sm flex items-center justify-center p-0 xs:p-md font-sans selection:bg-action-blue selection:text-white transition-all duration-500 ease-in-out overflow-hidden">
+    <div className="h-[100dvh] w-full overflow-hidden xs:h-auto xs:min-h-[100dvh] xs:overflow-visible bg-ink/40 xs:backdrop-blur-sm flex items-center justify-center p-0 xs:p-md font-sans selection:bg-action-blue selection:text-white transition-all duration-500 ease-in-out">
       <div className="absolute inset-0 z-0 cursor-default w-full h-full"></div>
       
       <motion.div 
         layout
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="w-full max-w-full xs:max-w-[760px] bg-canvas xs:rounded-xl shadow-2xl overflow-hidden relative z-10 flex flex-col xs:flex-row h-[100dvh] xs:min-h-[480px] xs:h-auto transition-all duration-500 ease-out"
+        className="w-full max-w-full xs:max-w-[760px] bg-canvas xs:rounded-xl shadow-2xl overflow-hidden relative z-10 flex flex-col xs:flex-row h-full max-h-[100dvh] xs:max-h-none xs:min-h-[480px] xs:h-auto transition-all duration-500 ease-out"
       >
         
         {/* Cancel Confirmation Overlay */}
@@ -245,7 +245,8 @@ export default function Checkout() {
         )}
 
         {/* RIGHT PANE (Body) */}
-        <div className="flex-1 bg-canvas relative flex flex-col overflow-y-auto xs:overflow-hidden">
+        <div className="flex-1 min-h-0 bg-canvas relative flex flex-col overflow-hidden">
+          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col">
           <AnimatePresence mode="wait">
             
             {/* Loading */}
@@ -285,11 +286,11 @@ export default function Checkout() {
             {step === 2 && (
               <motion.div 
                 key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}
-                className="p-lg xs:p-xl flex flex-col flex-1 relative h-full justify-between"
+                className="p-4 xs:p-xl flex flex-col flex-1 relative xs:justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-border-light pb-md mb-lg">
-                      <h3 className="text-[18px] font-display font-medium text-ink">Scan & Pay</h3>
+                  <div className="flex items-center justify-between border-b border-border-light pb-3 mb-3 xs:pb-md xs:mb-lg">
+                      <h3 className="text-[17px] xs:text-[18px] font-display font-medium text-ink">Scan & Pay</h3>
                       
                       <div className="flex items-center gap-3">
                           {timeLeft && (
@@ -304,15 +305,15 @@ export default function Checkout() {
                       </div>
                   </div>
 
-                  <div className="flex flex-col xs:flex-row gap-xl">
+                  <div className="flex flex-col xs:flex-row gap-4 xs:gap-xl">
                       {/* Left: QR Code */}
                       <div className="flex flex-col items-center justify-center xs:pr-xl xs:border-r border-border-light">
-                          <p className="text-[13px] text-body-muted font-medium mb-md text-center">Open Binance App</p>
-                          <div className="w-[180px] h-[180px] bg-canvas border border-border-light shadow-sm rounded-lg p-2 flex items-center justify-center relative mb-xs">
+                          <p className="text-[12px] xs:text-[13px] text-body-muted font-medium mb-2 xs:mb-md text-center">Open Binance App</p>
+                          <div className="w-[148px] h-[148px] xs:w-[180px] xs:h-[180px] bg-canvas border border-border-light shadow-sm rounded-lg p-2 flex items-center justify-center relative mb-0 xs:mb-xs">
                               <img src={order.qrUrl || `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${order.binanceId}`} alt="QR" className="w-full h-full object-contain rounded-md" />
                               {!order.qrUrl && (
                                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                      <div className="w-10 h-10 bg-canvas rounded-sm flex items-center justify-center shadow-md">
+                                      <div className="w-9 h-9 xs:w-10 xs:h-10 bg-canvas rounded-sm flex items-center justify-center shadow-md">
                                           <div className="w-4 h-4 border-[2px] border-primary rounded-xs rotate-45"></div>
                                       </div>
                                   </div>
@@ -322,10 +323,10 @@ export default function Checkout() {
 
                       {/* Right: Data */}
                       <div className="flex-1 flex flex-col justify-center">
-                          <div className="bg-pale-blue w-full p-md rounded-md border border-action-blue/20 mb-md relative overflow-hidden group">
+                          <div className="bg-pale-blue w-full p-3 xs:p-md rounded-md border border-action-blue/20 mb-2.5 xs:mb-md relative overflow-hidden group">
                               <div className="absolute top-0 left-0 w-1 h-full bg-action-blue"></div>
-                              <span className="block text-[11px] text-action-blue uppercase tracking-widest font-bold mb-xs pl-2">Mandatory Note</span>
-                              <span className="block font-mono text-[24px] text-ink font-bold tracking-widest select-all mb-1 pl-2">
+                              <span className="block text-[11px] text-action-blue uppercase tracking-widest font-bold mb-1 xs:mb-xs pl-2">Mandatory Note</span>
+                              <span className="block font-mono text-[20px] xs:text-[24px] text-ink font-bold tracking-widest select-all mb-1 pl-2">
                                   {order.note}
                               </span>
                               <div className="flex items-center gap-1.5 text-error pl-2 mt-1">
@@ -336,9 +337,9 @@ export default function Checkout() {
                               </div>
                           </div>
                           
-                          <div className="w-full bg-soft-stone p-md rounded-md border border-border-light">
+                          <div className="w-full bg-soft-stone p-3 xs:p-md rounded-md border border-border-light">
                               <span className="block text-[11px] uppercase tracking-widest text-muted font-bold mb-1">Binance Pay ID</span>
-                              <span className="block font-mono text-[16px] text-ink font-bold select-all">
+                              <span className="block font-mono text-[15px] xs:text-[16px] text-ink font-bold select-all">
                                   {order.binanceId || 'Not Configured'}
                               </span>
                           </div>
@@ -346,10 +347,10 @@ export default function Checkout() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-center mt-xl pt-md pb-xl xs:pb-0 w-full">
-                    <div className="flex items-center gap-sm px-lg py-2.5 bg-action-blue/5 border border-action-blue/20 rounded-full shadow-sm">
+                <div className="flex items-center justify-center mt-4 pt-2 pb-2 xs:mt-xl xs:pt-md xs:pb-0 w-full">
+                    <div className="flex items-center gap-sm px-4 xs:px-lg py-2 xs:py-2.5 bg-action-blue/5 border border-action-blue/20 rounded-full shadow-sm">
                         <Loader2 size={16} className="animate-spin text-action-blue" />
-                        <span className="text-[13px] text-action-blue font-medium tracking-wide">Awaiting blockchain verification...</span>
+                        <span className="text-[12px] xs:text-[13px] text-action-blue font-medium tracking-wide">Awaiting blockchain verification...</span>
                     </div>
                 </div>
               </motion.div>
@@ -371,13 +372,14 @@ export default function Checkout() {
             )}
 
           </AnimatePresence>
+          </div>
 
           {/* Mobile Only Sticky Footer */}
           {step === 2 && order && (
-             <div className="xs:hidden mt-auto sticky bottom-0 left-0 w-full bg-canvas shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-20 border-t border-border-light/50">
+             <div className="xs:hidden shrink-0 bg-canvas shadow-[0_-4px_12px_rgba(0,0,0,0.05)] z-20">
                
                {/* Buyer Protection Bar */}
-               <div className="bg-[#d5e4fc] px-4 py-2.5 flex items-center justify-center gap-1.5 border-b border-border-light/50">
+               <div className="bg-[#d5e4fc] px-4 py-2 flex items-center justify-center gap-1.5 border-b border-border-light/50">
                  <div className="w-4 h-4 bg-[#1a56db] rounded-full flex items-center justify-center text-white font-bold text-[9px] shadow-sm">
                    B
                  </div>
@@ -389,7 +391,7 @@ export default function Checkout() {
                </div>
 
                {/* Price and Button Area */}
-               <div className="px-4 py-3 flex items-center gap-4 bg-white">
+               <div className="px-4 py-2.5 pb-[max(10px,env(safe-area-inset-bottom))] flex items-center gap-4 bg-white">
                  <div className="flex flex-col flex-shrink-0 min-w-[80px]">
                    <div className="font-sans text-[20px] font-bold text-ink leading-tight tracking-tight">${order.amount}</div>
                    <div onClick={() => setShowSummary(true)} className="text-[11px] text-body-muted flex items-center gap-1 mt-[2px] cursor-pointer hover:text-ink transition-colors">
